@@ -12,7 +12,8 @@ export async function POST(req: NextRequest) {
   }
   const body = await req.json().catch(() => ({}))
   const weekId = typeof body.weekId === 'string' ? body.weekId : null
-  const text = typeof body.text === 'string' ? body.text.trim() : ''
+  // Slack needs a bare & escaped, or a link label like "A & B" breaks the link
+  const text = typeof body.text === 'string' ? body.text.trim().replace(/&(?!amp;|lt;|gt;)/g, '&amp;') : ''
   if (!weekId || !text) return Response.json({ ok: false, error: 'Week and message are required' }, { status: 400 })
 
   const { data } = await supabaseAdmin

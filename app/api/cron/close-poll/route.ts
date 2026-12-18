@@ -70,7 +70,7 @@ export async function GET(req: NextRequest) {
     if ((dm.channel as any)?.id) {
       await slack.chat.postMessage({
         channel: (dm.channel as any).id,
-        text: `🎵 *Friday Soundtrack* (${track.genre})\n<${track.url}|${track.artist} - ${track.title}>\n\nHave a great weekend. See you next week.`,
+        text: `🎵 *Friday Soundtrack* (${track.genre})\n<${track.url}|${`${track.artist} - ${track.title}`.replace(/&/g, '&amp;')}>\n\nHave a great weekend. See you next week.`,
       })
     }
   }
