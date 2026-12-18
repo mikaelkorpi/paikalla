@@ -104,7 +104,10 @@ export default async function DashboardPage() {
             <h2 className="font-pixel text-[12px]">THE OFFICE</h2>
             <span style={{ color: 'var(--text-muted)' }}>{dayLabel}</span>
           </div>
-          <div className="px-box p-1 sm:p-2" style={{ background: '#0b1020' }}>
+          <div
+            className="px-box p-1 sm:p-2"
+            style={{ background: '#0b1020', width: 'min(calc(100vw - 2rem), 60rem)', marginLeft: '50%', transform: 'translateX(-50%)' }}
+          >
             <OfficeWorld inOffice={inOffice} teamXp={teamXp} sign={sign} />
           </div>
           {elsewhere.length > 0 && (

@@ -43,6 +43,26 @@ export function paintAvatar(look: Look, outfit: Outfit): Grid {
     rect(1, 18, 10, 18, '#7a1222')
   }
 
+  if (outfit.back === 'aurora') {
+    rect(0, 10, 11, 13, '#2fc58a'); rect(0, 14, 11, 16, '#2a9db8'); rect(0, 17, 11, 19, '#7a4fd0')
+    set(0, 12, '#8ff0c4'); set(11, 15, '#7fd8ef'); set(0, 19, '#5b3aa8'); set(11, 19, '#5b3aa8')
+  }
+  if (outfit.back === 'wings') {
+    rect(-1, 9, 1, 13, '#f4efe0'); rect(-2, 10, -2, 14, '#f4efe0'); rect(-1, 14, 1, 14, '#d6dde6')
+    rect(10, 9, 12, 13, '#f4efe0'); rect(13, 10, 13, 14, '#f4efe0'); rect(10, 14, 12, 14, '#d6dde6')
+    set(0, 8, '#f4efe0'); set(11, 8, '#f4efe0')
+  }
+  if (outfit.back === 'jetpack') {
+    rect(0, 10, 1, 16, '#9aa4b0'); rect(10, 10, 11, 16, '#9aa4b0')
+    set(0, 10, '#d6dde6'); set(11, 10, '#d6dde6')
+    rect(0, 17, 1, 17, '#f5c542'); rect(10, 17, 11, 17, '#f5c542')
+    set(0, 18, '#f39c12'); set(11, 18, '#f39c12'); set(1, 18, '#e74c3c'); set(10, 18, '#e74c3c')
+  }
+  if (outfit.back === 'guitar') {
+    rect(10, 2, 11, 3, '#3b2a20'); rect(10, 4, 10, 11, '#8a5a32')
+    rect(10, 12, 12, 17, '#c0392b'); rect(11, 11, 11, 11, '#c0392b'); set(11, 14, '#2a1d16'); set(12, 13, '#e05a4b')
+  }
+
   // Backpack peeks out behind the shoulders
   if (outfit.back === 'backpack') {
     rect(1, 10, 10, 16, '#2e7d6b')
@@ -129,6 +149,17 @@ export function paintAvatar(look: Look, outfit: Outfit): Grid {
     set(3, 6, '#2b2b33'); set(5, 6, '#2b2b33'); set(6, 6, '#2b2b33'); set(8, 6, '#2b2b33')
     set(4, 5, '#2b2b33'); set(7, 5, '#2b2b33')
   }
+  if (outfit.face === 'moustache') {
+    rect(3, 8, 8, 8, '#4a2e1a'); set(2, 7, '#4a2e1a'); set(9, 7, '#4a2e1a'); set(2, 6, '#4a2e1a'); set(9, 6, '#4a2e1a')
+  }
+  if (outfit.face === 'visor') {
+    rect(3, 5, 8, 7, '#e8e2d0'); rect(4, 6, 7, 6, '#5b3aa8'); set(5, 6, '#4fc3e8')
+    set(2, 6, '#2b2b33'); set(9, 6, '#2b2b33')
+  }
+  if (outfit.face === 'aviators') {
+    rect(3, 6, 4, 7, '#d9a520'); rect(7, 6, 8, 7, '#d9a520'); set(3, 6, '#fff1b8'); set(7, 6, '#fff1b8')
+    rect(5, 6, 6, 6, '#8a6d1a')
+  }
   if (outfit.face === 'monocle') {
     set(6, 6, '#f5c542'); set(8, 6, '#f5c542'); set(7, 5, '#f5c542'); set(7, 7, '#f5c542')
     set(8, 8, '#c99a1f'); set(8, 9, '#c99a1f'); set(9, 10, '#c99a1f')
@@ -176,6 +207,29 @@ export function paintAvatar(look: Look, outfit: Outfit): Grid {
       rect(2, 0, 2, 2, '#8a5a32'); set(1, -1, '#8a5a32'); set(1, -2, '#8a5a32'); set(3, -1, '#a8743f'); set(0, 0, '#a8743f')
       rect(9, 0, 9, 2, '#8a5a32'); set(10, -1, '#8a5a32'); set(10, -2, '#8a5a32'); set(8, -1, '#a8743f'); set(11, 0, '#a8743f')
       break
+    case 'headset':
+      rect(4, 1, 7, 1, '#2b2b33'); set(3, 2, '#2b2b33'); set(8, 2, '#2b2b33')
+      rect(2, 4, 2, 6, '#3d5a8a'); rect(9, 4, 9, 6, '#3d5a8a')
+      set(3, 7, '#2b2b33'); set(4, 8, '#2b2b33'); set(5, 8, '#9aa4b0')
+      break
+    case 'halo':
+      rect(4, -3, 7, -3, '#f5c542'); set(3, -2, '#f5c542'); set(8, -2, '#f5c542'); rect(4, -1, 7, -1, '#c99a1f')
+      break
+    case 'knight':
+      rect(5, -3, 6, -1, '#c0392b'); rect(4, 0, 7, 0, '#9aa4b0'); rect(3, 1, 8, 3, '#9aa4b0')
+      rect(3, 4, 3, 7, '#9aa4b0'); rect(8, 4, 8, 7, '#9aa4b0'); set(4, 1, '#d6dde6'); set(5, 0, '#d6dde6')
+      rect(3, 3, 8, 3, '#6b7480')
+      break
+    case 'laurel':
+      rect(3, 3, 8, 3, '#3fa34d'); set(4, 3, '#5cc46a'); set(6, 3, '#5cc46a'); set(8, 3, '#5cc46a')
+      set(2, 2, '#5cc46a'); set(2, 4, '#3fa34d'); set(9, 2, '#5cc46a'); set(9, 4, '#3fa34d')
+      set(4, 2, '#3fa34d'); set(7, 2, '#3fa34d')
+      break
+    case 'starcrown':
+      rect(3, 1, 8, 3, '#f5c542'); set(3, 0, '#f5c542'); set(8, 0, '#f5c542'); rect(5, 0, 6, 0, '#f5c542')
+      rect(5, -1, 6, -1, '#f5c542'); set(6, -2, '#fff1b8'); set(5, -2, '#fff1b8'); set(4, -2, '#fff1b8'); set(7, -2, '#fff1b8'); rect(5, -3, 6, -3, '#fff1b8')
+      set(4, 2, '#e74c3c'); set(6, 2, '#4fc3e8'); set(7, 2, '#5be37a')
+      break
     case 'crown':
       set(3, 0, '#f5c542'); set(5, 0, '#f5c542'); set(6, 0, '#f5c542'); set(8, 0, '#f5c542')
       rect(3, 1, 8, 3, '#f5c542'); set(5, 2, '#e74c3c'); set(6, 2, '#4fc3e8')
@@ -193,6 +247,19 @@ export function paintAvatar(look: Look, outfit: Outfit): Grid {
     case 'gingerbread':
       set(11, 11, '#b8743a'); rect(10, 12, 12, 13, '#b8743a'); set(11, 14, '#b8743a'); set(10, 15, '#b8743a'); set(12, 15, '#b8743a')
       set(11, 12, '#f4efe0'); set(11, 13, '#e74c3c')
+      break
+    case 'thermos':
+      rect(11, 11, 12, 16, '#3d5a8a'); rect(11, 11, 12, 11, '#9aa4b0'); rect(11, 13, 12, 13, '#f4efe0')
+      break
+    case 'goldphone':
+      rect(11, 11, 12, 15, '#f5c542'); rect(11, 12, 12, 13, '#4fc3e8'); set(12, 15, '#c99a1f')
+      break
+    case 'staff':
+      rect(12, 6, 12, 19, '#6b4a2f'); rect(11, 3, 13, 5, '#4fc3e8'); set(12, 4, '#f4efe0'); set(12, 2, '#4fc3e8')
+      break
+    case 'goldkey':
+      rect(11, 10, 13, 12, '#f5c542'); set(12, 11, '#8a6d1a'); rect(12, 13, 12, 18, '#f5c542')
+      set(13, 16, '#f5c542'); set(13, 18, '#f5c542')
       break
     case 'trophy':
       rect(10, 11, 13, 12, '#f5c542'); rect(11, 13, 12, 14, '#f5c542'); rect(10, 15, 13, 15, '#c99a1f')
